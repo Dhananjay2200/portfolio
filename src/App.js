@@ -411,7 +411,7 @@ export default function Portfolio() {
           {/* Badge */}
           <div style={{ display:"inline-flex", alignItems:"center", gap:8, border:"1px solid #fbbf2444", borderRadius:20, padding:"6px 14px", marginBottom:28, background:"#fbbf2410" }}>
             <div style={{ width:7, height:7, borderRadius:"50%", background:"#fbbf24", animation:"pulse 2s ease-in-out infinite", flexShrink:0 }} />
-            <span style={{ fontSize: isMobile ? 9 : 11, color:"#fbbf24", letterSpacing: isMobile ? 1 : 2, fontFamily:"'IBM Plex Mono',monospace" }}>OPEN TO AI/ML INTERNSHIP</span>
+            <span style={{ fontSize: isMobile ? 9 : 11, color:"#fbbf24", letterSpacing: isMobile ? 1 : 2, fontFamily:"'IBM Plex Mono',monospace" }}>OPEN TO AI/ML INTERNSHIP/JOB</span>
           </div>
 
           <h1 style={{ fontFamily:"'Syne',sans-serif", fontSize:"clamp(40px,10vw,88px)", fontWeight:800, lineHeight:1.05, marginBottom:16, letterSpacing:-2 }}>
@@ -565,7 +565,7 @@ export default function Portfolio() {
             <Reveal>
               <div>
                 <h3 style={{ fontFamily:"'Syne',sans-serif", fontSize: isMobile ? 26 : 34, fontWeight:800, lineHeight:1.2, marginBottom:16, color:"#f1f0e8" }}>
-                  Looking for an<br /><span style={{ color:"#fbbf24" }}>AI/ML Internship</span>
+                  Looking for an<br /><span style={{ color:"#fbbf24" }}>AI/ML Internship/JOB</span>
                 </h3>
                 <p style={{ fontSize: isMobile ? 12 : 13, lineHeight:1.9, color:"#6a7291", fontFamily:"'IBM Plex Mono',monospace" }}>
                   IT student (Passout 2026) actively seeking internship opportunities where I can apply deep learning, PyTorch, and AI systems knowledge to solve real-world problems. Let's connect!
