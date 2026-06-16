@@ -8,7 +8,7 @@ const SKILLS = [
   { name: "Reinforcement Learning",   level: 80, cat: "RL"           },
   { name: "NumPy / Pandas",           level: 86, cat: "Data"         },
   { name: "scikit-learn",             level: 78, cat: "ML"           },
-  { name: "Opencv",                   level: 72, cat: "Backend"      },
+  { name: "Opencv",                   level: 72, cat: "ComputerVision"      },
   { name: "GitHub",                   level: 80, cat: "Tools"        },
   { name: "Google Colab",             level: 85, cat: "Tools"        },
 ];
