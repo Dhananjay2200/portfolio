@@ -2,16 +2,35 @@ import { useState, useEffect, useRef, useCallback } from "react";
 
 // ── DATA ──────────────────────────────────────────────────────────────────────
 const SKILLS = [
-  { name: "Python",                   level: 92, cat: "Language"     },
-  { name: "PyTorch",                  level: 88, cat: "Deep Learning" },
-  { name: "CNN / Transfer Learning",  level: 85, cat: "Deep Learning" },
-  { name: "Reinforcement Learning",   level: 80, cat: "RL"           },
-  { name: "NumPy / Pandas",           level: 86, cat: "Data"         },
-  { name: "scikit-learn",             level: 78, cat: "ML"           },
-  { name: "Opencv",                   level: 72, cat: "ComputerVision"      },
-  { name: "GitHub",                   level: 80, cat: "Tools"        },
-  { name: "Google Colab",             level: 85, cat: "Tools"        },
+  { name: "Python",                   cat: "Language"     },
+  { name: "PyTorch",                  cat: "Deep Learning" },
+  { name: "CNN / Transfer Learning",  cat: "Deep Learning" },
+  { name: "Reinforcement Learning",   cat: "RL"           },
+  { name: "NumPy / Pandas",           cat: "Data"         },
+  { name: "scikit-learn",             cat: "ML"           },
+  { name: "Opencv",                   cat: "ComputerVision"      },
+  { name: "LangChain",                cat: "AI Agents"     },
+  { name: "RAG / FAISS",              cat: "AI Agents"     },
+  { name: "Streamlit",                cat: "Tools"        },
+  { name: "GitHub",                   cat: "Tools"        },
+  { name: "Google Colab",             cat: "Tools"        },
 ];
+
+const CAT_COLORS = {
+  "Language":        "#fbbf24",
+  "Deep Learning":   "#22d3ee",
+  "RL":              "#a78bfa",
+  "Data":            "#34d399",
+  "ML":              "#f472b6",
+  "ComputerVision":  "#fb923c",
+  "AI Agents":       "#60a5fa",
+  "Tools":           "#94a3b8",
+};
+
+const GROUPED_SKILLS = SKILLS.reduce((acc, s) => {
+  (acc[s.cat] = acc[s.cat] || []).push(s);
+  return acc;
+}, {});
 
 const PROJECTS = [
   {
@@ -35,6 +54,17 @@ const PROJECTS = [
     stats: ["Live on HF Spaces", "Multi-room RL", "Full-stack AI"],
     highlight: "DQN\nDeep Q-Learning",
     link: "https://automatedhomeai.netlify.app/",
+  },
+  {
+    title: "AI Research Assistant",
+    subtitle: "Agentic RAG · LangChain + Groq",
+    desc: "An agentic RAG research workspace that automatically decides whether to answer directly, search uploaded PDFs, query Wikipedia/Arxiv, or search the live web. Combines a LangChain tool-calling agent, Groq-hosted LLM, Hugging Face embeddings, and a FAISS vector store for semantic multi-PDF question answering, deployed on Streamlit Community Cloud.",
+    tags: ["LangChain", "Groq", "FAISS", "RAG", "Streamlit", "Agents"],
+    accent: "#a78bfa",
+    icon: "📚",
+    stats: ["Auto tool-selection", "Multi-PDF Q&A", "Web + Wikipedia + Arxiv"],
+    highlight: "Agentic\nRAG",
+    link: "https://ai-research-assistant-c8nqhk2wdp6ruy5whyyhno.streamlit.app/",
   },
 ];
 
@@ -164,33 +194,41 @@ function Reveal({ children, delay = 0, style = {} }) {
   );
 }
 
-// ── SKILL BAR ─────────────────────────────────────────────────────────────────
-function SkillBar({ s, delay }) {
-  const [w, setW]    = useState(0);
-  const ref          = useRef(null);
-  const levelRef     = useRef(s.level);
-  const delayRef     = useRef(delay);
-  useEffect(() => { levelRef.current = s.level; }, [s.level]);
-  useEffect(() => { delayRef.current = delay;   }, [delay]);
-  useEffect(() => {
-    const el  = ref.current;
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setTimeout(() => setW(levelRef.current), delayRef.current); obs.disconnect(); } },
-      { threshold: 0.3 }
-    );
-    if (el) obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
+// ── SKILL NODE (glowing chip, no numeric levels) ────────────────────────────────
+function SkillNode({ s, delay, isMobile }) {
+  const [hov, setHov] = useState(false);
+  const color = CAT_COLORS[s.cat] || "#fbbf24";
   return (
-    <div ref={ref} style={{ marginBottom:16 }}>
-      <div style={{ display:"flex", justifyContent:"space-between", marginBottom:6 }}>
-        <span style={{ fontSize:13, fontWeight:600, color:"#f1f0e8", fontFamily:"'IBM Plex Mono',monospace" }}>{s.name}</span>
-        <span style={{ fontSize:11, color:"#fbbf24", fontFamily:"'IBM Plex Mono',monospace" }}>{s.cat} · {s.level}%</span>
+    <Reveal delay={delay} style={{ display:"inline-block" }}>
+      <div
+        onMouseEnter={() => setHov(true)}
+        onMouseLeave={() => setHov(false)}
+        style={{
+          display:"inline-flex", alignItems:"center", gap:9,
+          padding: isMobile ? "8px 14px" : "10px 18px",
+          borderRadius:10,
+          background: hov ? `${color}12` : "#0d0f1a",
+          border:`1px solid ${hov ? color : "#1e2540"}`,
+          fontFamily:"'IBM Plex Mono',monospace",
+          fontSize: isMobile ? 11.5 : 12.5,
+          color:"#e8e6da",
+          cursor:"default",
+          transform: hov ? "translateY(-3px)" : "none",
+          boxShadow: hov ? `0 6px 22px ${color}2e` : "none",
+          transition:"transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease",
+        }}
+      >
+        <span
+          style={{
+            width:7, height:7, borderRadius:"50%", background:color, flexShrink:0,
+            boxShadow: hov ? `0 0 10px ${color}, 0 0 2px ${color}` : `0 0 4px ${color}88`,
+            animation:"pulse 2.4s ease-in-out infinite",
+            transition:"box-shadow .25s ease",
+          }}
+        />
+        {s.name}
       </div>
-      <div style={{ height:4, background:"#1e2030", borderRadius:2, overflow:"hidden" }}>
-        <div style={{ height:"100%", width:`${w}%`, borderRadius:2, background:"linear-gradient(90deg,#fbbf24,#f59e0b,#d97706)", transition:"width 1.2s cubic-bezier(.22,1,.36,1)" }} />
-      </div>
-    </div>
+    </Reveal>
   );
 }
 
@@ -469,8 +507,19 @@ export default function Portfolio() {
       <section id="skills" style={{ background:"#0b0d18", borderTop:"1px solid #1e2540", borderBottom:"1px solid #1e2540" }}>
         <div style={{ maxWidth:1000, margin:"0 auto", padding: sectionPad }}>
           <SectionHead num="// 01" title="Technical Skills" />
-          <div style={{ display:"grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(auto-fit,minmax(300px,1fr))", gap: isMobile ? "0" : "0 72px" }}>
-            {SKILLS.map((s, i) => <SkillBar key={s.name} s={s} delay={i * 90} />)}
+          <div style={{ display:"flex", flexDirection:"column", gap: isMobile ? 22 : 26 }}>
+            {Object.entries(GROUPED_SKILLS).map(([cat, list], gi) => (
+              <div key={cat}>
+                <p style={{ fontSize:11, color: CAT_COLORS[cat] || "#fbbf24", letterSpacing:2, marginBottom:12, fontFamily:"'IBM Plex Mono',monospace" }}>
+                  {"// "}{cat.toUpperCase()}
+                </p>
+                <div style={{ display:"flex", flexWrap:"wrap", gap: isMobile ? 8 : 10 }}>
+                  {list.map((s, i) => (
+                    <SkillNode key={s.name} s={s} delay={(gi * 3 + i) * 70} isMobile={isMobile} />
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
           <Reveal delay={300}>
             <div style={{ marginTop:40, paddingTop:32, borderTop:"1px solid #1e2540" }}>
