@@ -14,6 +14,9 @@ const SKILLS = [
   { name: "Streamlit",                cat: "Tools"        },
   { name: "GitHub",                   cat: "Tools"        },
   { name: "Google Colab",             cat: "Tools"        },
+  { name: "VS Code",                  cat: "Tools"        },
+  { name: "Jupyter Notebook",         cat: "Tools"        },
+  { name: "Spyder",                   cat: "Tools"        },
 ];
 
 const CAT_COLORS = {
@@ -523,19 +526,11 @@ export default function Portfolio() {
           </div>
           <Reveal delay={300}>
             <div style={{ marginTop:40, paddingTop:32, borderTop:"1px solid #1e2540" }}>
-              <p style={{ fontSize:11, color:"#555e7a", letterSpacing:2, marginBottom:16 }}>{"// TOOLS & ENVIRONMENT"}</p>
+              <p style={{ fontSize:11, color:"#555e7a", letterSpacing:2, marginBottom:12 }}>{"// SOFT SKILLS"}</p>
               <div style={{ display:"flex", flexWrap:"wrap", gap:10 }}>
-                {["VS Code","Google Colab","Jupyter Notebook","Spyder","Git / GitHub"].map(t => (
-                  <span key={t} style={{ fontSize: isMobile ? 11 : 12, fontFamily:"'IBM Plex Mono',monospace", padding: isMobile ? "6px 12px" : "8px 18px", borderRadius:8, border:"1px solid #1e2540", color:"#8890aa", background:"#0d0f1a" }}>{t}</span>
+                {["Communication","Problem Solving","Teamwork"].map(t => (
+                  <span key={t} style={{ fontSize: isMobile ? 11 : 12, fontFamily:"'IBM Plex Mono',monospace", padding: isMobile ? "6px 12px" : "8px 18px", borderRadius:8, border:"1px solid #fbbf2433", color:"#fbbf24", background:"#fbbf2410" }}>{t}</span>
                 ))}
-              </div>
-              <div style={{ marginTop:18 }}>
-                <p style={{ fontSize:11, color:"#555e7a", letterSpacing:2, marginBottom:12 }}>{"// SOFT SKILLS"}</p>
-                <div style={{ display:"flex", flexWrap:"wrap", gap:10 }}>
-                  {["Communication","Problem Solving","Teamwork"].map(t => (
-                    <span key={t} style={{ fontSize: isMobile ? 11 : 12, fontFamily:"'IBM Plex Mono',monospace", padding: isMobile ? "6px 12px" : "8px 18px", borderRadius:8, border:"1px solid #fbbf2433", color:"#fbbf24", background:"#fbbf2410" }}>{t}</span>
-                  ))}
-                </div>
               </div>
             </div>
           </Reveal>
